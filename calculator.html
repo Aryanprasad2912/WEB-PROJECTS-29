@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; background: #2b2d42; padding: 16px; }
+    main { max-width: 320px; margin: 40px auto; background: #fff; color: #2b2d42; padding: 24px; border-radius: 10px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; margin-bottom: 10px; font-size: 16px; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 12px; font-size: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Calculator</h1>
+  <input type="number" id="num1" placeholder="First number">
+  <input type="number" id="num2" placeholder="Second number">
+  <div class="buttons">
+    <button id="add">+</button>
+    <button id="sub">−</button>
+    <button id="mul">×</button>
+    <button id="div">÷</button>
+  </div>
+  <h2 id="result">Result: </h2>
+</main>
+<script>
+  function add(a, b) { return a + b; }
+  function subtract(a, b) { return a - b; }
+  function multiply(a, b) { return a * b; }
+  function divide(a, b) {
+    if (b === 0) return "Cannot divide by zero";
+    return a / b;
+  }
+
+  function calculate(operation) {
+    const x = document.getElementById("num1").value;
+    const y = document.getElementById("num2").value;
+    const result = document.getElementById("result");
+    if (x === "" || y === "") {
+      result.textContent = "Please enter both numbers";
+      return;
+    }
+    result.textContent = "Result: " + operation(Number(x), Number(y));
+  }
+
+  document.getElementById("add").addEventListener("click", () => calculate(add));
+  document.getElementById("sub").addEventListener("click", () => calculate(subtract));
+  document.getElementById("mul").addEventListener("click", () => calculate(multiply));
+  document.getElementById("div").addEventListener("click", () => calculate(divide));
+</script>
+</body>
+</html>
